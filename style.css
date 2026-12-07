@@ -94,11 +94,27 @@ p { margin: 0 0 1rem; max-width: var(--measure); }
 .ledger dd { margin: 0; }
 .ledger .what { grid-column: 1 / -1; max-width: var(--measure); }
 
-.principles { margin: 0; display: grid; gap: 0 3rem; }
-@media (min-width: 48rem) { .principles { grid-template-columns: 1fr 1fr; } }
-.principles > div { padding: 1.25rem 0; border-top: 1px solid; }
-.principles dt { font-weight: 800; font-size: clamp(1.2rem, 2.2vw, 1.6rem); letter-spacing: -.03em; line-height: 1.15; margin-bottom: .4rem; }
-.principles dd { margin: 0; max-width: 44ch; }
+/* What it does: a live Mesh for every feature (features.js). Each square sits on the ink the way
+   Mesh sits on a dark desktop; the words come first, the square to play with beneath them. */
+.features { list-style: none; margin: clamp(1.5rem, 4vw, 2.5rem) 0 0; padding: 0; display: grid; gap: clamp(2.5rem, 5vw, 4rem) 3rem; }
+@media (min-width: 48rem) { .features { grid-template-columns: 1fr 1fr; } }
+.features > li { padding-top: 1.25rem; border-top: 1px solid; min-width: 0; }
+.features h3 { font-size: clamp(1.2rem, 2.2vw, 1.6rem); letter-spacing: -.03em; line-height: 1.15; margin: 0 0 .4rem; }
+.features p { margin: 0; max-width: 44ch; }
+.feat { display: block; width: 100%; aspect-ratio: 16 / 10; margin-top: 1.1rem; background: var(--ink); cursor: crosshair; touch-action: pan-y; }
+/* Reveal's wallpaper: the picture that shows while the dots sleep. */
+.feat.wall { background: radial-gradient(circle at 24% 30%, #f3b23f 0, rgba(243,178,63,0) 32%), radial-gradient(circle at 80% 78%, #8a2f9f 0, rgba(138,47,159,0) 46%), linear-gradient(160deg, #22344d, #2b1a3a 60%, #161614); }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin-top: .75rem; }
+.controls button { font: 600 .8rem/1 var(--body); text-transform: uppercase; letter-spacing: .05em; color: inherit; background: none; border: 2px solid; padding: 0 .7rem; min-height: 2.5rem; cursor: pointer; }
+.controls button:hover { background: rgba(22,22,20,.07); }
+.controls button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.controls label { font-weight: 600; font-size: .9rem; }
+.controls input[type="range"] { accent-color: var(--accent); width: 8.5rem; min-height: 2.5rem; margin: 0; }
+.controls output { font: .85rem var(--mono); min-width: 5.5em; }
+.controls.sliders { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .1rem .75rem; max-width: 26rem; }
+.controls.sliders input[type="range"] { width: 100%; }
+.hint, .features p.hint { font-size: .9rem; opacity: .75; }
+.features p.hint { margin-top: .5rem; }
 
 /* Long pages: support, privacy, terms. */
 .prose ul, .prose ol { margin: 0 0 1rem; padding-left: 1.25rem; max-width: var(--measure); }

@@ -5,7 +5,7 @@
   const blocks = "p, li, dd, dt, figcaption, blockquote, td, th, label, h1, h2, h3, h4";
   for (const el of document.querySelectorAll(blocks)) {
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
-      acceptNode: (n) => (n.parentElement.closest("pre, code, script, style") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+      acceptNode: (n) => (n.parentElement.closest("pre, code, script, style, button, output, .controls") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
     });
     const texts = []; for (let n; (n = walker.nextNode()); ) texts.push(n);
     for (let i = texts.length - 1; i >= 0; i--) {

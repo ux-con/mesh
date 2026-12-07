@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- Mesh's M grid (Mesh for Mac.icon), no tile: the colors of the app icon's gradient. -->
+  <defs>
+    <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="56" x2="0" y2="456">
+      <stop offset="0" stop-color="#ecbc20"/>
+      <stop offset=".14" stop-color="#e4a820"/>
+      <stop offset=".23" stop-color="#dc932e"/>
+      <stop offset=".38" stop-color="#cf6086"/>
+      <stop offset=".5" stop-color="#bf3cba"/>
+      <stop offset=".59" stop-color="#b738d7"/>
+      <stop offset=".7" stop-color="#af37e0"/>
+      <stop offset="1" stop-color="#ae35de"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(56 56) scale(1.13314)" fill="url(#g)" stroke="url(#g)">
+    <g stroke-width="16" fill="none">
+      <path d="M50.1367 293.144V78.2739"/>
+      <path d="M301.841 293.144V78.2739"/>
+      <path d="M174.966 175.477L50.1367 50.6478"/>
+      <path d="M175.989 175.477L301.841 49.6246"/>
+    </g>
+    <g stroke="none">
+      <circle cx="50.6478" cy="50.6478" r="50.6478"/>
+      <circle cx="50.6478" cy="176.5" r="50.6478"/>
+      <circle cx="50.6478" cy="302.352" r="50.6478"/>
+      <circle cx="176.5" cy="50.6478" r="50.6478"/>
+      <circle cx="176.5" cy="176.5" r="50.6478"/>
+      <circle cx="176.5" cy="302.352" r="50.6478"/>
+      <circle cx="302.352" cy="50.6478" r="50.6478"/>
+      <circle cx="302.352" cy="176.5" r="50.6478"/>
+      <circle cx="302.352" cy="302.352" r="50.6478"/>
+    </g>
+  </g>
+</svg>

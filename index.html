@@ -28,7 +28,7 @@
 </header>
 <main id="content">
 <section class="poster" aria-labelledby="name">
-  <div class="mark" aria-hidden="true"><img src="img/icon-frame.png" alt="" width="512" height="512"></div>
+  <div class="mark" aria-hidden="true"><img src="img/icon-mark.svg" alt="" width="512" height="512"></div>
   <h1 id="name" class="name">Mesh<span class="dot">.</span></h1>
   <p class="tagline">A living dot matrix for your Mac desktop.</p>
 </section>
@@ -46,16 +46,91 @@
 
 <section class="band" aria-labelledby="does">
   <h2 class="section-title" id="does">What it does</h2>
-  <dl class="principles">
-    <div><dt>Your pointer</dt><dd>Pushes, pulls, swirls or magnifies the dots, with a trail and a springy wake.</dd></div>
-    <div><dt>Clicks and drags</dt><dd>Clicks send ripples across the desktop; drags pull the dots like a magnet.</dd></div>
-    <div><dt>Music</dt><dd>Your music or microphone lights a spectrum and a pulse on every beat.</dd></div>
-    <div><dt>The sky</dt><dd>Time-of-day light, the moon in its real phase, rain and snow from your local weather.</dd></div>
-    <div><dt>Clock and looks</dt><dd>A dot-matrix clock, grid lines, palettes and color motion, and saved looks called Tapes.</dd></div>
-    <div><dt>Reveal</dt><dd>Keep the dots hidden so your wallpaper shows, until your pointer or a click wakes them.</dd></div>
-    <div><dt>MESH-1</dt><dd>The settings instrument, with a live preview of everything you change.</dd></div>
-    <div><dt>Asks for nothing</dt><dd>Mesh lives in the menu bar and asks for nothing until you switch something on.</dd></div>
-  </dl>
+  <p class="note">Each square is a small, live Mesh. Go ahead and play with them.</p>
+  <ul class="features">
+    <li>
+      <h3>Your pointer</h3>
+      <p>Pushes, pulls, swirls or magnifies the dots, with a trail and a springy wake.</p>
+      <canvas id="f-pointer" class="feat" role="img" aria-label="Dots that move around the pointer, with a fading trail"></canvas>
+      <div class="controls" role="group" aria-label="Pointer mode" data-tile="f-pointer" data-key="mode">
+        <button type="button" data-value="repel" aria-pressed="true">Repel</button>
+        <button type="button" data-value="attract" aria-pressed="false">Attract</button>
+        <button type="button" data-value="swirl" aria-pressed="false">Swirl</button>
+        <button type="button" data-value="magnify" aria-pressed="false">Magnify</button>
+      </div>
+    </li>
+    <li>
+      <h3>Clicks and drags</h3>
+      <p>Clicks send ripples across the desktop; drags pull the dots like a magnet.</p>
+      <canvas id="f-clicks" class="feat" role="img" aria-label="Rings of dots spreading from clicks"></canvas>
+      <div class="controls"><span class="hint">Click it, or hold and drag.</span></div>
+    </li>
+    <li>
+      <h3>Music</h3>
+      <p>Your music or microphone lights a spectrum and a pulse on every beat.</p>
+      <canvas id="f-music" class="feat" role="img" aria-label="A spectrum of dots that moves to the beat"></canvas>
+      <div class="controls">
+        <button type="button" id="f-music-play" aria-pressed="false">Play a beat</button>
+        <span class="hint">Sound on. The beat is made live in your browser, and the dots are listening to it.</span>
+      </div>
+    </li>
+    <li>
+      <h3>The sky</h3>
+      <p>Time-of-day light, the moon in its real phase, rain and snow from your local weather.</p>
+      <canvas id="f-sky" class="feat" role="img" aria-label="Dots tinted by the time of day, with the moon in its current phase and falling weather"></canvas>
+      <div class="controls" role="group" aria-label="Weather" data-tile="f-sky" data-key="weather">
+        <button type="button" data-value="clear" aria-pressed="false">Clear</button>
+        <button type="button" data-value="rain" aria-pressed="true">Rain</button>
+        <button type="button" data-value="snow" aria-pressed="false">Snow</button>
+      </div>
+      <div class="controls">
+        <label for="f-sky-time">Time of day</label>
+        <input type="range" id="f-sky-time" min="0" max="1439" step="5" value="720">
+        <output id="f-sky-time-out" for="f-sky-time"></output>
+      </div>
+      <p class="hint" id="f-sky-moon"></p>
+    </li>
+    <li>
+      <h3>Clock and looks</h3>
+      <p>A dot-matrix clock, grid lines, palettes and color motion, and saved looks called Tapes.</p>
+      <canvas id="f-clock" class="feat" role="img" aria-label="The current time in a dot-matrix font"></canvas>
+      <div class="controls" role="group" aria-label="Color motion" data-tile="f-clock" data-key="motion">
+        <button type="button" data-value="still" aria-pressed="false">Still</button>
+        <button type="button" data-value="cycle" aria-pressed="false">Cycle</button>
+        <button type="button" data-value="sweep" aria-pressed="true">Sweep</button>
+        <button type="button" data-value="radial" aria-pressed="false">Radial</button>
+        <button type="button" data-value="vortex" aria-pressed="false">Vortex</button>
+        <button type="button" data-value="plasma" aria-pressed="false">Plasma</button>
+      </div>
+    </li>
+    <li>
+      <h3>Reveal</h3>
+      <p>Keep the dots hidden so your wallpaper shows, until your pointer or a click wakes them.</p>
+      <canvas id="f-reveal" class="feat wall" role="img" aria-label="A wallpaper with dots appearing only where the pointer passes"></canvas>
+      <div class="controls"><span class="hint">Move across it, or click.</span></div>
+    </li>
+    <li>
+      <h3>MESH-1</h3>
+      <p>The settings instrument, with a live preview of everything you change.</p>
+      <canvas id="f-tune" class="feat" role="img" aria-label="A preview of the dots that follows the controls below"></canvas>
+      <div class="controls" role="group" aria-label="Color style" data-tile="f-tune" data-key="style">
+        <button type="button" data-value="mono" aria-pressed="false">Mono</button>
+        <button type="button" data-value="dual" aria-pressed="true">Dual</button>
+        <button type="button" data-value="tri" aria-pressed="false">Tri</button>
+        <button type="button" data-value="rainbow" aria-pressed="false">Rainbow</button>
+      </div>
+      <div class="controls sliders">
+        <label for="f-tune-spacing">Spacing</label><input type="range" id="f-tune-spacing" min="12" max="32" value="18"><output id="f-tune-spacing-out" for="f-tune-spacing"></output>
+        <label for="f-tune-size">Size</label><input type="range" id="f-tune-size" min="15" max="90" value="38"><output id="f-tune-size-out" for="f-tune-size"></output>
+        <label for="f-tune-wave">Wave</label><input type="range" id="f-tune-wave" min="0" max="100" value="40"><output id="f-tune-wave-out" for="f-tune-wave"></output>
+      </div>
+    </li>
+    <li>
+      <h3>Asks for nothing</h3>
+      <p>Mesh lives in the menu bar and asks for nothing until you switch something on.</p>
+      <canvas id="f-nothing" class="feat" role="img" aria-label="A dot-matrix sign reading: No account. No tracking. Nothing on until you say so."></canvas>
+    </li>
+  </ul>
 </section>
 
 <section class="band ink" aria-labelledby="look">
@@ -88,5 +163,6 @@
 </footer>
 <script src="demo.js" defer></script>
 <script src="no-orphans.js" defer></script>
+<script src="features.js" defer></script>
 </body>
 </html>
