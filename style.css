@@ -1,30 +1,142 @@
-:root { color-scheme: dark; --bg: #0c0d10; --card: #16181d; --text: #eceef2; --dim: #9aa0ab; --accent: #ffc21a; --line: #262a31; }
+/* mesh.meaningless.app: "Simply Bold", the Meaningless family style (Connor's guide, 2026-12-06).
+   Tokens and patterns copied from meaningless.industries (industries-site/style.css): warm paper
+   and near-black ink, reversed for a deliberate change of section; Archivo Black for large
+   statements, Archivo for everything else; left-aligned on one common margin; one dominant
+   element per section. Mesh adds one accent of its own, the magenta of its dots. The joke lives in
+   the headlines only; navigation, purchase, privacy, support and legal copy stay plain. */
+:root {
+  color-scheme: light;
+  --paper: #f5f3eb;
+  --ink: #161614;
+  --accent: #c2188f; /* Mesh magenta: 4.95:1 on paper (AA text); on ink only for large type or marks */
+  --margin: clamp(1.25rem, 5vw, 6rem);
+  --display: "Archivo Black", "Arial Black", Arial, sans-serif;
+  --body: "Archivo", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --measure: 62ch;
+}
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
-main { max-width: 720px; margin: 0 auto; padding: 48px 20px 80px; }
-header { margin-bottom: 32px; }
-.mark { display: flex; align-items: center; gap: 14px; }
-.mark img { display: block; width: 72px; height: 72px; }
-.wordmark { font: 800 44px/1 ui-rounded, "SF Pro Rounded", -apple-system, sans-serif; letter-spacing: -0.01em; color: var(--accent); }
-.maker { font: 600 11px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0.24em; color: var(--dim); margin-top: 12px; }
-.sub { color: var(--dim); margin-top: 2px; }
-nav { margin-top: 16px; display: flex; gap: 18px; flex-wrap: wrap; }
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
-h1 { font-size: 28px; margin: 0 0 6px; }
-h2 { font-size: 20px; margin: 34px 0 8px; }
-p, li { color: var(--text); }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; margin: 18px 0; }
-.dim { color: var(--dim); font-size: 15px; }
-ul { padding-left: 22px; }
-code { font: 14px ui-monospace, "SF Mono", Menlo, monospace; overflow-wrap: anywhere; }
-figure { margin: 18px 0; }
-figure img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
-figcaption { color: var(--dim); font-size: 14px; margin-top: 6px; }
-.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.55 var(--body); }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+.skip { position: absolute; left: -999px; top: .75rem; background: var(--ink); color: var(--paper); padding: .5rem .75rem; z-index: 1; }
+.skip:focus { left: var(--margin); }
+img { max-width: 100%; height: auto; }
+code { font: .92em var(--mono); overflow-wrap: anywhere; }
+
+/* Header: compact uppercase wordmark opposite plain navigation, one rule beneath. */
+header.site {
+  display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between;
+  margin: 0 var(--margin); padding-block: 1.5rem; border-bottom: 1px solid;
+}
+.wordmark { font-weight: 800; text-transform: uppercase; line-height: .97; letter-spacing: -.025em; text-decoration: none; font-size: 1.05rem; }
+nav { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; }
+nav a { font-weight: 600; text-decoration: none; }
+nav a:hover, nav a[aria-current="page"] { text-decoration: underline; }
+
+/* The poster: the app's icon where the family's mark sits, a large gap, then the name. */
+.poster { padding: 0 var(--margin) clamp(3rem, 7vw, 6rem); }
+.poster .icon {
+  display: block; width: clamp(6rem, 18vw, 15rem); aspect-ratio: 1;
+  margin: clamp(2rem, 5vw, 4rem) 0 clamp(3rem, 10vw, 10rem) auto;
+}
+.poster .tagline { font-weight: 800; font-size: clamp(1.25rem, 2.6vw, 2rem); letter-spacing: -.03em; line-height: 1.15; margin: clamp(1.25rem, 3vw, 2.25rem) 0 0; max-width: 24ch; }
+
+h1, h2 { margin: 0; font-family: var(--display); font-weight: 400; letter-spacing: -.075em; }
+h1 { font-size: clamp(2.6rem, 9.2vw, 11rem); line-height: .92; }
+.poster h1.name { font-size: clamp(4.5rem, 22vw, 17rem); line-height: .82; }
+.dot { color: var(--accent); }
+.band h1 { font-size: clamp(2.6rem, 8vw, 8rem); margin-bottom: clamp(1.5rem, 4vw, 3rem); }
+h2 { font-size: clamp(2.4rem, 6vw, 6.5rem); line-height: .97; }
+h2.section-title { font-size: clamp(1.6rem, 3.2vw, 2.6rem); letter-spacing: -.045em; line-height: 1; margin: clamp(2.25rem, 5vw, 3.5rem) 0 1rem; }
+.band > h2.section-title:first-child, .band > h1 + h2.section-title { margin-top: 0; }
+h3 { font-size: 1.15rem; font-weight: 800; letter-spacing: -.02em; margin: 1.75rem 0 .5rem; }
+
+/* Bands: paper by default, ink to reverse. */
+.band { padding: clamp(3rem, 8vw, 7rem) var(--margin); }
+.band.ink { background: var(--ink); color: var(--paper); }
+.band:not(.ink) + .band:not(.ink) { border-top: 1px solid; margin: 0 var(--margin); padding-left: 0; padding-right: 0; }
+p { margin: 0 0 1rem; max-width: var(--measure); }
+.lede { font-size: clamp(1.15rem, 2vw, 1.5rem); line-height: 1.45; max-width: 36ch; }
+.statement { font-size: clamp(1.2rem, 2.2vw, 1.65rem); line-height: 1.4; font-weight: 600; max-width: 40ch; letter-spacing: -.01em; }
+.note { font-size: .95rem; opacity: .75; }
+.split { display: grid; gap: 2rem; align-items: end; }
+.split .lede, .split p:last-child { margin-bottom: 0; }
+@media (min-width: 48rem) { .split { grid-template-columns: 1.35fr 1fr; } }
+
+/* A real picture of the dots: the section's one dominant element. */
+.shot { margin: 0 0 clamp(2rem, 5vw, 4rem); }
+.shot img { display: block; width: 100%; }
+/* The desktop's own dark fades into the ink, so the dots sit on the band, not in a box. */
+.ink .shot img {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 22%, #000 90%, transparent), linear-gradient(transparent, #000 5%, #000 95%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 22%, #000 90%, transparent), linear-gradient(transparent, #000 5%, #000 95%, transparent);
+  mask-composite: intersect;
+}
+.shot figcaption { font-size: .9rem; margin-top: .6rem; opacity: .75; }
+
+/* A plain text link that reads as the section's one action. */
+.go { font-weight: 800; text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+.go:hover { border-bottom-width: 4px; }
+
+/* Status: the family's mark again, small. Filled when available, open when not. */
+.status { font-size: .9rem; font-weight: 600; letter-spacing: .01em; white-space: nowrap; }
+.status::before { content: ""; display: inline-block; width: .7em; height: .7em; border: 2px solid currentColor; margin-right: .5em; vertical-align: -.05em; }
+.status.on::before { background: var(--accent); border-color: var(--accent); }
+
+/* A list of things, one ruled row each (the industries ledger). */
+.ledger { margin: 0; border-top: 1px solid; }
+.ledger > div { display: grid; grid-template-columns: 1fr auto; gap: .25rem 1.5rem; padding: 1.25rem 0; border-bottom: 1px solid; }
+.ledger dt { font-weight: 800; font-size: clamp(1.2rem, 2.4vw, 1.6rem); letter-spacing: -.03em; line-height: 1.15; }
+.ledger dd { margin: 0; }
+.ledger .what { grid-column: 1 / -1; max-width: var(--measure); }
+
+.principles { margin: 0; display: grid; gap: 0 3rem; }
+@media (min-width: 48rem) { .principles { grid-template-columns: 1fr 1fr; } }
+.principles > div { padding: 1.25rem 0; border-top: 1px solid; }
+.principles dt { font-weight: 800; font-size: clamp(1.2rem, 2.2vw, 1.6rem); letter-spacing: -.03em; line-height: 1.15; margin-bottom: .4rem; }
+.principles dd { margin: 0; max-width: 44ch; }
+
+/* Long pages: support, privacy, terms. */
+.prose ul, .prose ol { margin: 0 0 1rem; padding-left: 1.25rem; max-width: var(--measure); }
+.prose li { margin: 0 0 .45rem; }
+.prose li::marker { font-weight: 800; }
+.prose ul ul { margin: .45rem 0 0; }
+.effective { font-weight: 600; margin-bottom: clamp(2rem, 5vw, 3rem); }
+
+/* The short version, boxed by the family's heavy stroke. */
+.boxed { border: 4px solid; padding: clamp(1rem, 3vw, 1.75rem); margin: 0 0 1rem; max-width: calc(var(--measure) + 4rem); }
+.boxed p:last-child { margin-bottom: 0; }
+/* Something only Connor can fill in yet: visible, never hidden. */
+.boxed.draft { border-style: dashed; }
+
+footer.site { margin: 0 var(--margin); padding: 1.5rem 0 2.5rem; border-top: 1px solid; font-size: .95rem; }
+footer.site p { margin: 0 0 .4rem; max-width: none; }
+footer.site .links a { margin-right: 1.25rem; font-weight: 600; }
+.band.ink + footer.site { border-top: 0; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+
+/* The family's mark: the same closed square as meaningless.industries, holding Mesh's icon.
+   The parent's square stays empty; each app fills it with its own. */
+.mark {
+  display: grid; place-items: center;
+  width: clamp(5rem, 16vw, 14rem); aspect-ratio: 1; border: clamp(.65rem, 1.7vw, 1.5rem) solid;
+  margin: clamp(2rem, 5vw, 4rem) 0 clamp(3rem, 10vw, 10rem) auto;
+}
+.mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Four pictures, two by two, captioned. */
+.shots { display: grid; gap: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 3vw, 2.5rem); margin: clamp(2rem, 5vw, 3.5rem) 0 0; }
+@media (min-width: 48rem) { .shots { grid-template-columns: 1fr 1fr; } }
 .shots figure { margin: 0; }
-@media (max-width: 560px) { .shots { grid-template-columns: minmax(0, 1fr); } }
-.get { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
-.get span { border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; color: var(--dim); font-size: 15px; }
-.draft { border-color: var(--accent); }
-footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; }
+.shots img { display: block; width: 100%; height: auto; }
+.shots figcaption { font-weight: 600; margin-top: .7rem; max-width: 40ch; }
+
+/* The live demo: a small Mesh on the page (demo.js). It sits on the ink like the app sits on a
+   dark desktop, and is the band's one dominant element. */
+.demo { margin: 0 0 clamp(2rem, 5vw, 4rem); }
+.demo canvas { display: block; width: 100%; height: clamp(16rem, 38vw, 30rem); cursor: crosshair; touch-action: pan-y; }
+.demo figcaption { font-weight: 600; margin-top: .75rem; }

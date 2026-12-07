@@ -4,57 +4,87 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mesh: a living dot matrix for your Mac desktop</title>
-<meta name="description" content="Mesh draws a field of dots on your Mac's desktop that answers your pointer, your clicks, your music and the sky.">
+<meta name="description" content="Mesh draws a living field of dots on your Mac desktop that leans from your pointer, ripples where you click and moves to your music. By Meaningless Software.">
+<link rel="canonical" href="https://mesh.meaningless.app/">
+<meta name="theme-color" content="#f5f3eb">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Black&display=swap">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/png" href="img/icon-64.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 </head>
-<body>
-<main>
-<header>
-  <div class="mark"><img src="img/icon-180.png" alt="" width="72" height="72"><span class="wordmark">mesh</span></div>
-  <div class="maker">MEANINGLESS SOFTWARE</div>
-  <div class="sub">A living dot matrix for your Mac desktop</div>
-  <nav><a href="support/">Support</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a></nav>
+<body id="top">
+<a class="skip" href="#content">Skip to content</a>
+<header class="site">
+  <a class="wordmark" href="https://meaningless.app/">Meaningless<br>Software</a>
+  <nav aria-label="Main">
+    <a href="" aria-current="page">Mesh</a>
+    <a href="support/">Support</a>
+    <a href="privacy/">Privacy</a>
+    <a href="terms/">Terms</a>
+  </nav>
 </header>
+<main id="content">
+<section class="poster" aria-labelledby="name">
+  <div class="mark" aria-hidden="true"><img src="img/icon-frame.png" alt="" width="512" height="512"></div>
+  <h1 id="name" class="name">Mesh<span class="dot">.</span></h1>
+  <p class="tagline">A living dot matrix for your Mac desktop.</p>
+</section>
 
-<p>Mesh draws a field of dots on your desktop, behind your windows. It leans away from your pointer, ripples where you click, moves to your music and takes on the weather and the time of day. It lives in the menu bar and asks for nothing until you switch something on.</p>
+<section class="band ink" aria-labelledby="alive">
+  <figure class="demo">
+    <canvas id="mesh-demo" role="img" aria-label="A live field of dots in gold and magenta that leans away from your pointer and ripples where you click"></canvas>
+    <figcaption>Try it: move across the dots, then click or tap.</figcaption>
+  </figure>
+  <div class="split">
+    <h2 id="alive">Every dot is<br>paying attention.</h2>
+    <p class="lede">Mesh draws a field of dots on your desktop, behind your windows. It leans away from your pointer, ripples where you click, moves to your music and takes on the weather and the time of day.</p>
+  </div>
+</section>
 
-<figure><img src="img/desktop.jpg" alt="A field of colored dots across a Mac desktop, swelling near the pointer" width="1200" height="750"></figure>
+<section class="band" aria-labelledby="does">
+  <h2 class="section-title" id="does">What it does</h2>
+  <dl class="principles">
+    <div><dt>Your pointer</dt><dd>Pushes, pulls, swirls or magnifies the dots, with a trail and a springy wake.</dd></div>
+    <div><dt>Clicks and drags</dt><dd>Clicks send ripples across the desktop; drags pull the dots like a magnet.</dd></div>
+    <div><dt>Music</dt><dd>Your music or microphone lights a spectrum and a pulse on every beat.</dd></div>
+    <div><dt>The sky</dt><dd>Time-of-day light, the moon in its real phase, rain and snow from your local weather.</dd></div>
+    <div><dt>Clock and looks</dt><dd>A dot-matrix clock, grid lines, palettes and color motion, and saved looks called Tapes.</dd></div>
+    <div><dt>Reveal</dt><dd>Keep the dots hidden so your wallpaper shows, until your pointer or a click wakes them.</dd></div>
+    <div><dt>MESH-1</dt><dd>The settings instrument, with a live preview of everything you change.</dd></div>
+    <div><dt>Asks for nothing</dt><dd>Mesh lives in the menu bar and asks for nothing until you switch something on.</dd></div>
+  </dl>
+</section>
 
-<ul>
-  <li>Your pointer pushes, pulls, swirls or magnifies the dots, with a trail and a springy wake</li>
-  <li>Clicks send ripples across the desktop; drags pull the dots like a magnet</li>
-  <li>Your music or microphone lights a spectrum and a pulse on every beat</li>
-  <li>The sky: time-of-day light, the moon in its real phase, rain and snow from your local weather</li>
-  <li>A dot-matrix clock, grid lines, palettes and color motion, and saved looks called Tapes</li>
-  <li>Reveal: keep the dots hidden so your wallpaper shows, until your pointer or a click wakes them</li>
-  <li>MESH-1, the settings instrument, with a live preview of everything you change</li>
-</ul>
+<section class="band ink" aria-labelledby="look">
+  <h2 id="look">Nothing to see,<br>until you look.</h2>
+  <div class="shots">
+    <figure><img src="img/reveal.jpg" alt="Dots appearing only where the pointer has passed" width="1200" height="750"><figcaption>Reveal: the mesh surfaces where your pointer goes.</figcaption></figure>
+    <figure><img src="img/ripple.jpg" alt="A ring of dots spreading from a click" width="1200" height="750"><figcaption>A click sends a ring across the desktop.</figcaption></figure>
+    <figure><img src="img/paint.jpg" alt="A figure eight painted in colored dots" width="1200" height="750"><figcaption>Paint with the pointer; it fades on its own.</figcaption></figure>
+    <figure><img src="img/mesh-1.jpg" alt="MESH-1, Mesh's settings instrument" width="900" height="820"><figcaption>MESH-1, where every setting lives.</figcaption></figure>
+  </div>
+</section>
 
-<div class="shots">
-  <figure><img src="img/reveal.jpg" alt="Dots appearing only where the pointer has passed" width="1200" height="750"><figcaption>Reveal: the mesh surfaces where your pointer goes.</figcaption></figure>
-  <figure><img src="img/ripple.jpg" alt="A ring of dots spreading from a click" width="1200" height="750"><figcaption>A click sends a ring across the desktop.</figcaption></figure>
-  <figure><img src="img/paint.jpg" alt="A figure eight painted in colored dots" width="1200" height="750"><figcaption>Paint with the pointer; it fades on its own.</figcaption></figure>
-  <figure><img src="img/mesh-1.jpg" alt="MESH-1, Mesh's settings instrument" width="900" height="820"><figcaption>MESH-1, where every setting lives.</figcaption></figure>
-</div>
-
-<h2>Requirements</h2>
-<p>macOS 14 Sonoma or later, on a Mac with Apple silicon or Intel.</p>
-
-<h2>Get Mesh</h2>
-<div class="get">
-  <span>Mac App Store: coming soon</span>
-  <span>With Burrow: coming soon</span>
-  <span>Direct download: coming soon</span>
-  <span>Setapp: coming soon</span>
-</div>
-
-<p class="dim">No account, no tracking. The weather is the only thing that goes online, and only if you turn it on.</p>
-
-<footer>
-  © 2026 Meaningless Industries, LLC. Mesh is made by Meaningless Software, a division of Meaningless Industries, LLC. Weather data from <a href="https://api.met.no">MET Norway</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Mac, macOS and the Mac App Store are trademarks of Apple Inc.
-</footer>
+<section class="band" aria-labelledby="get">
+  <h2 class="section-title" id="get">Get Mesh</h2>
+  <dl class="ledger">
+    <div><dt>Mac App Store</dt><dd class="status">Coming soon</dd></div>
+    <div><dt><a href="https://burrow.meaningless.app/">Burrow</a></dt><dd class="status">Coming soon</dd><dd class="what">With the whole Meaningless Software family.</dd></div>
+    <div><dt>Direct download</dt><dd class="status">Coming soon</dd></div>
+    <div><dt>Setapp</dt><dd class="status">Coming soon</dd></div>
+  </dl>
+  <h2 class="section-title">Requirements</h2>
+  <p>macOS 14 Sonoma or later, on a Mac with Apple silicon or Intel.</p>
+  <p>No account, no tracking. The weather is the only thing that goes online, and only if you turn it on. <a href="privacy/">Privacy Policy</a></p>
+</section>
 </main>
+<footer class="site">
+  <p>© 2026 Meaningless Industries, LLC. Mesh is made by Meaningless Software, a division of Meaningless Industries, LLC.</p>
+  <p>Weather data from <a href="https://api.met.no">MET Norway</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Mac, macOS and the Mac App Store are trademarks of Apple Inc.</p>
+  <p class="links"><a href="support/">Support</a> <a href="privacy/">Privacy</a> <a href="terms/">Terms</a> <a href="https://meaningless.app/">Meaningless Software</a> <a href="#top">Back to top</a></p>
+</footer>
+<script src="demo.js" defer></script>
 </body>
 </html>

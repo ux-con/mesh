@@ -3,27 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mesh Support</title>
+<title>Mesh: Support</title>
+<meta name="description" content="Help with Mesh: dots not showing, clicks, music, weather, wallpaper, saved looks, removing Mesh and purchases.">
+<link rel="canonical" href="https://mesh.meaningless.app/support/">
+<meta name="theme-color" content="#f5f3eb">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Black&display=swap">
 <link rel="stylesheet" href="../style.css">
 <link rel="icon" type="image/png" href="../img/icon-64.png">
 <link rel="apple-touch-icon" href="../img/icon-180.png">
 </head>
-<body>
-<main>
-<header>
-  <div class="mark"><img src="../img/icon-180.png" alt="" width="72" height="72"><span class="wordmark">mesh</span></div>
-  <div class="maker">MEANINGLESS SOFTWARE</div>
-  <nav><a href="../">Home</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a></nav>
+<body id="top">
+<a class="skip" href="#content">Skip to content</a>
+<header class="site">
+  <a class="wordmark" href="https://meaningless.app/">Meaningless<br>Software</a>
+  <nav aria-label="Main">
+    <a href="../">Mesh</a>
+    <a href="../support/" aria-current="page">Support</a>
+    <a href="../privacy/">Privacy</a>
+    <a href="../terms/">Terms</a>
+  </nav>
 </header>
-
+<main id="content">
+<section class="band prose">
 <h1>Support</h1>
 
-<div class="card">
+<div class="boxed">
   <p><strong>Get in touch.</strong> For a question, a problem or a request, write to <a href="mailto:mesh@meaningless.app">mesh@meaningless.app</a>. Say which Mac and which macOS version you have, and where you got Mesh (Mac App Store, Burrow, this site or Setapp).</p>
-  <p class="dim">If you use Burrow, its Logs page can save Mesh's recent log to a file. Attaching it helps a great deal.</p>
+  <p class="note">If you use Burrow, its Logs page can save Mesh's recent log to a file. Attaching it helps a great deal.</p>
 </div>
 
-<h2>I don't see any dots</h2>
+<h2 class="section-title">I don't see any dots</h2>
 <ul>
   <li>Look for Mesh's icon in the menu bar and check the switch at the top of its menu is on. The hotkey ⌃⌥⌘M also turns Mesh on and off.</li>
   <li>Check the display is switched on in the menu: Mesh can show on some displays and not others.</li>
@@ -32,25 +43,25 @@
   <li>Mesh pauses in full screen apps and on battery saver if you've asked it to (Settings › Machine).</li>
 </ul>
 
-<h2>Clicks don't ripple</h2>
+<h2 class="section-title">Clicks don't ripple</h2>
 <p>Mesh needs permission to notice clicks on the desktop. Open System Settings › Privacy &amp; Security › Input Monitoring and switch on Mesh. Ripples start within a few seconds of turning it on; if they don't, quit and reopen Mesh. Mesh asks again whenever you switch a click effect on in its menu or Settings › Click.</p>
 
-<h2>The dots don't move to my music</h2>
+<h2 class="section-title">The dots don't move to my music</h2>
 <ul>
   <li>Turn on Sound in Mesh's menu, and pick system audio or the microphone in Settings › Sound.</li>
   <li>For system audio, allow Mesh in System Settings › Privacy &amp; Security › Screen &amp; System Audio Recording. For the microphone, allow it under Microphone.</li>
 </ul>
 
-<h2>The weather is wrong or missing</h2>
+<h2 class="section-title">The weather is wrong or missing</h2>
 <p>Automatic weather needs Location for Mesh (System Settings › Privacy &amp; Security › Location Services) and an internet connection. It comes from MET Norway and updates once an hour. You can also choose the weather by hand in Settings › Sky.</p>
 
-<h2>The dots are hard to see on my wallpaper</h2>
+<h2 class="section-title">The dots are hard to see on my wallpaper</h2>
 <p>Turn on Fit Wallpaper in Settings › Color: dots darken over light parts of your wallpaper and lighten over dark ones. Raising Opacity in Mesh's menu helps too.</p>
 
-<h2>Saving looks</h2>
+<h2 class="section-title">Saving looks</h2>
 <p>Settings › Tapes records your current look as a tape, and plays any tape back. The built-in tapes are always there to start from.</p>
 
-<h2 id="uninstall">Removing Mesh</h2>
+<h2 class="section-title" id="uninstall">Removing Mesh</h2>
 <ol>
   <li>If you turned on Launch at Login, turn it off in Settings › Machine.</li>
   <li>Quit Mesh from its menu.</li>
@@ -60,16 +71,18 @@
   <li>If you use Burrow, its saved logs for Mesh are in <code>~/Library/Logs/Burrow</code>.</li>
 </ol>
 
-<h2>The purchase</h2>
+<h2 class="section-title">The purchase</h2>
 <ul>
   <li>Mac App Store: restore it on a new Mac by signing in with the same Apple Account. Refunds are handled by Apple: <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</li>
   <li>Direct and Burrow: see <a href="../terms/">Terms</a> for licences and refunds.</li>
   <li>Setapp: Mesh is included in your Setapp subscription; Setapp handles billing.</li>
 </ul>
-
-<footer>
-  © 2026 Meaningless Industries, LLC. Mesh is made by Meaningless Software, a division of Meaningless Industries, LLC.
-</footer>
+</section>
 </main>
+<footer class="site">
+  <p>© 2026 Meaningless Industries, LLC. Mesh is made by Meaningless Software, a division of Meaningless Industries, LLC.</p>
+  <p>Weather data from <a href="https://api.met.no">MET Norway</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Mac, macOS and the Mac App Store are trademarks of Apple Inc.</p>
+  <p class="links"><a href="../support/">Support</a> <a href="../privacy/">Privacy</a> <a href="../terms/">Terms</a> <a href="https://meaningless.app/">Meaningless Software</a> <a href="#top">Back to top</a></p>
+</footer>
 </body>
 </html>
