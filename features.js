@@ -300,9 +300,11 @@
   }
   if (playButton && music) {
     playButton.addEventListener("click", () => {
-      if (beat.ctx) stopBeat(); else startBeat();
+      if (beat.ctx) stopBeat(); else { startBeat(); document.dispatchEvent(new CustomEvent("mesh-sound", { detail: "beat" })); }
       setPlaying(!!beat.ctx); music.dirty = true; wake();
     });
+    // One sound at a time: the track in "Hears the room" stops the beat, and the beat stops it.
+    document.addEventListener("mesh-sound", (e) => { if (e.detail !== "beat" && beat.ctx) { stopBeat(); setPlaying(false); music.dirty = true; wake(); } });
     document.addEventListener("visibilitychange", () => { if (document.hidden && beat.ctx) { stopBeat(); setPlaying(false); } });
   }
 
@@ -439,7 +441,7 @@
     },
   });
 
-  // ── MESH-1: a few of the instrument's controls, with the live preview beside them.
+  // ── Settings: a few of Mesh's controls, with the live preview beside them.
   const knobs = { spacing: document.getElementById("f-tune-spacing"), size: document.getElementById("f-tune-size"), wave: document.getElementById("f-tune-wave") };
   const tune = tile("f-tune", {
     state: { style: "dual" },

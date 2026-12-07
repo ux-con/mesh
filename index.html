@@ -110,8 +110,8 @@
       <div class="controls"><span class="hint">Move across it, or click.</span></div>
     </li>
     <li>
-      <h3>MESH-1</h3>
-      <p>The settings instrument, with a live preview of everything you change.</p>
+      <h3>Settings</h3>
+      <p>Every setting in one place, with a live preview of everything you change.</p>
       <canvas id="f-tune" class="feat" role="img" aria-label="A preview of the dots that follows the controls below"></canvas>
       <div class="controls" role="group" aria-label="Color style" data-tile="f-tune" data-key="style">
         <button type="button" data-value="mono" aria-pressed="false">Mono</button>
@@ -133,14 +133,24 @@
   </ul>
 </section>
 
-<section class="band ink" aria-labelledby="look">
-  <h2 id="look">Nothing to see,<br>until you look.</h2>
-  <div class="shots">
-    <figure><img src="img/reveal.jpg" alt="Dots appearing only where the pointer has passed" width="1200" height="750"><figcaption>Reveal: the mesh surfaces where your pointer goes.</figcaption></figure>
-    <figure><img src="img/ripple.jpg" alt="A ring of dots spreading from a click" width="1200" height="750"><figcaption>A click sends a ring across the desktop.</figcaption></figure>
-    <figure><img src="img/paint.jpg" alt="A figure eight painted in colored dots" width="1200" height="750"><figcaption>Paint with the pointer; it fades on its own.</figcaption></figure>
-    <figure><img src="img/mesh-1.jpg" alt="MESH-1, Mesh's settings instrument" width="900" height="820"><figcaption>MESH-1, where every setting lives.</figcaption></figure>
+<section class="band ink" aria-labelledby="listen-title">
+  <div class="split">
+    <h2 id="listen-title">Hears the room.<br>Hears your Mac.</h2>
+    <p class="lede">Up top, your microphone. Below, whatever your Mac is playing. Mesh lights each as its own spectrum and sends a ring across the dots on every kick.</p>
   </div>
+  <figure class="listen">
+    <div class="stage">
+      <canvas id="listen" role="img" aria-label="Two spectrums of dots: the microphone hangs from the top, and a dance track playing on mute rises from the bottom, with a ring on every kick"></canvas>
+      <span class="tag top" id="listen-mic-tag">Microphone · off</span>
+      <span class="tag bottom" id="listen-mac-tag">Your Mac · playing, muted</span>
+    </div>
+    <div class="controls">
+      <button type="button" id="listen-mic" aria-pressed="false">Try my microphone</button>
+      <button type="button" id="listen-sound" aria-pressed="false">Sound on</button>
+    </div>
+    <p class="hint" id="listen-status" role="status">Your browser asks before the microphone turns on. It's heard only on this page, as levels; nothing is recorded or sent.</p>
+    <figcaption>Music: <a href="https://opengameart.org/content/electronic">“Techno 4” by Pro Sensory</a>, CC0.</figcaption>
+  </figure>
 </section>
 
 <section class="band" aria-labelledby="get">
@@ -165,5 +175,6 @@
 <script src="demo.js" defer></script>
 <script src="no-orphans.js" defer></script>
 <script src="features.js" defer></script>
+<script src="listen.js" defer></script>
 </body>
 </html>
