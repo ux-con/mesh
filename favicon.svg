@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- The family mark, the hollow square ("Empty with possibility."), in Mesh's own accent. -->
-  <rect x="9" y="9" width="46" height="46" fill="none" stroke="#c2188f" stroke-width="12"/>
+  <!-- The family mark, the hollow square ("Empty with possibility."), in Mesh's icon colour (2026-12-11):
+       #c2630a in a light tab, the icon's dark-appearance #f5ad45 in a dark one. -->
+  <style>rect{stroke:#c2630a}@media (prefers-color-scheme:dark){rect{stroke:#f5ad45}}</style>
+  <rect x="9" y="9" width="46" height="46" fill="none" stroke-width="12"/>
 </svg>
