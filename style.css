@@ -2,13 +2,13 @@
    Tokens and patterns copied from meaningless.industries (industries-site/style.css): warm paper
    and near-black ink, reversed for a deliberate change of section; Archivo Black for large
    statements, Archivo for everything else; left-aligned on one common margin; one dominant
-   element per section. Mesh adds one accent of its own, the magenta of its dots. The joke lives in
+   element per section. Mesh adds one accent of its own, its icon's orange (2026-12-11; was the magenta of its dots). The joke lives in
    the headlines only; navigation, purchase, privacy, support and legal copy stay plain. */
 :root {
   color-scheme: light;
   --paper: #f5f3eb;
   --ink: #161614;
-  --accent: #c2188f; /* Mesh magenta: 4.95:1 on paper (AA text); on ink only for large type or marks */
+  --accent: #c2630a; /* Mesh orange, the icon's: 3.7:1 on paper, so large type and marks only (the dot, borders) */
   --margin: clamp(1.25rem, 5vw, 6rem);
   --display: "Archivo Black", "Arial Black", Arial, sans-serif;
   --body: "Archivo", Arial, sans-serif;
