@@ -157,7 +157,7 @@ h1, h2, h3, h4, .closing { text-wrap: balance; }
 
 /* Hears the room: the two spectrums, mic above and the Mac below */
 .listen { margin: clamp(2rem, 5vw, 3.5rem) 0 0; }
-.listen .stage { position: relative; padding: 1.6rem 0; }
+.listen .stage { position: relative; padding: 1.6rem 0; touch-action: none; }
 .listen canvas { display: block; width: 100%; height: clamp(20rem, 46vw, 34rem); max-height: 72svh; cursor: crosshair; touch-action: none; user-select: none; -webkit-user-select: none; }
 .listen .tag { position: absolute; left: 0; font: 600 .75rem/1 var(--body); text-transform: uppercase; letter-spacing: .08em; opacity: .8; pointer-events: none; }
 .listen .tag.top { top: 0; }
