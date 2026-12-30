@@ -1,7 +1,8 @@
 // "Hears the room. Hears your Mac.": Mesh's two spectrums, the way the app lays them out.
 // The microphone hangs from the top and the Mac's own sound rises from the bottom, 64 bands
 // from 40 Hz to 8 kHz in VU green, yellow and red, each bar holding its peak for half a second,
-// and every kick sends a ring out from the middle (Mesh's bass ripple).
+// and every kick moves the dots one of the app's two ways: a ring out from the middle (Ripple),
+// or a curved wave in from the left and right edges (Surge).
 //
 // The bottom half plays a CC0 track ("Techno 4" by Pro Sensory, via OpenGameArt). Its spectrum
 // and kicks are baked into audio/techno-4.spectrum and .json, so it runs muted with no click and
@@ -19,6 +20,8 @@
   const status = document.getElementById("listen-status");
   const micTag = document.getElementById("listen-mic-tag");
   const macTag = document.getElementById("listen-mac-tag");
+  const bassButtons = [...document.querySelectorAll("#listen-bass button")];
+  let surge = false;
   const TRACK = "audio/techno-4";
   const BANDS = 64, HOLD = 0.5, LO = 40, HI = 8000;
 
@@ -148,7 +151,7 @@
       const kicks = track.meta.kicks;
       if (Math.abs(t - track.last) > 1) { track.kick = 0; while (track.kick < kicks.length && kicks[track.kick] < t) track.kick++; }
       while (track.kick < kicks.length && kicks[track.kick] <= t) {
-        if (moving && !still.matches) ripples.push({ t: sec });
+        if (moving && !still.matches) ripples.push({ t: sec, surge });
         track.kick++;
       }
       track.last = t;
@@ -159,7 +162,7 @@
     for (let k = ripples.length - 1; k >= 0; k--) if (sec - ripples[k].t > 1.6) ripples.splice(k, 1);
 
     ctx.clearRect(0, 0, w, h);
-    const cx = w / 2, cy = h / 2, reach = gap * 6, speed = Math.hypot(w, h) * 0.42, base = gap * 0.2;
+    const cx = w / 2, cy = h / 2, reach = gap * 6, speed = Math.hypot(w, h) * 0.42, roll = w * 0.42, base = gap * 0.2;
     for (let j = 0; j < rows; j++) {
       const top = j < half, seam = j === half;
       // How far into its half this row sits, measured from that half's own edge (0 at the edge).
@@ -169,7 +172,17 @@
         let x = ox + c * gap, y = y0, s = 1, ring = 0;
         if (!still.matches) {
           for (const r of ripples) {
-            const age = sec - r.t, dx = x - cx, dy = y - cy, d = Math.hypot(dx, dy) || 1;
+            const age = sec - r.t;
+            if (r.surge) {
+              // Surge: from each side at once, the middle of the wave leading and its corners behind.
+              const lag = ((j / (rows - 1) - 0.5) * 2) ** 2 * gap * 5, fade = 1 - age / 1.6;
+              for (const side of [1, -1]) {
+                const into = side > 0 ? x : w - x, wave = Math.exp(-((into + lag - age * roll) ** 2) / (2 * (gap * 2.6) ** 2)) * fade;
+                if (wave > 0.01) { x += side * wave * gap * 0.55; ring = Math.max(ring, wave); }
+              }
+              continue;
+            }
+            const dx = x - cx, dy = y - cy, d = Math.hypot(dx, dy) || 1;
             const band = Math.exp(-((d - age * speed) ** 2) / (2 * (gap * 2.2) ** 2)) * (1 - age / 1.6);
             if (band > 0.01) { x += (dx / d) * band * gap * 0.55; y += (dy / d) * band * gap * 0.55; ring = Math.max(ring, band); }
           }
@@ -235,6 +248,13 @@
     track.audio.pause();
     setSound(false);
   }
+  bassButtons.forEach((b) => b.addEventListener("click", () => {
+    surge = b.dataset.value === "surge";
+    bassButtons.forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+    ripples.length = 0; // show the new one at once, not at the next kick
+    if (!still.matches) ripples.push({ t: performance.now() / 1000, surge });
+    dirty = true; wake();
+  }));
   if (micButton) micButton.addEventListener("click", () => (mic.on ? stopMic() : startMic()));
   if (soundButton) soundButton.addEventListener("click", () => (track.audio && !track.audio.paused ? soundOff() : soundOn()));
   // One sound at a time: the beat in "What it does" stops this, and this stops it.

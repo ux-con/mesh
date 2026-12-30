@@ -36,7 +36,7 @@
 <section class="band ink" aria-labelledby="listen-title">
   <div class="split">
     <h2 id="listen-title">Hears the room.<br>Hears your Mac.</h2>
-    <p class="lede">Up top, your microphone. Below, whatever your Mac is playing. Mesh lights each as its own spectrum and sends a ring across the dots on every kick.</p>
+    <p class="lede">Up top, your microphone. Below, whatever your Mac is playing. Mesh lights each as its own spectrum and moves the dots on every kick: a ripple from the middle, or a surge from the sides.</p>
   </div>
   <figure class="listen">
     <div class="stage">
@@ -47,6 +47,11 @@
     <div class="controls">
       <button type="button" id="listen-mic" aria-pressed="false">Try my microphone</button>
       <button type="button" id="listen-sound" aria-pressed="false">Sound on</button>
+    </div>
+    <div class="controls" id="listen-bass" role="group" aria-label="Bass">
+      <span class="hint" style="margin: 0" aria-hidden="true">Bass</span>
+      <button type="button" data-value="ripple" aria-pressed="true">Ripple</button>
+      <button type="button" data-value="surge" aria-pressed="false">Surge</button>
     </div>
     <p class="hint" id="listen-status" role="status">Your browser asks before the microphone turns on. It's heard only on this page, as levels; nothing is recorded or sent.</p>
     <figcaption>Music: <a href="https://opengameart.org/content/electronic">“Techno 4” by Pro Sensory</a>, CC0.</figcaption>
