@@ -33,15 +33,24 @@
   <p class="tagline">A living dot matrix for your Mac desktop.</p>
 </section>
 
-<section class="band ink" aria-labelledby="alive">
-  <figure class="demo">
-    <canvas id="mesh-demo" role="img" aria-label="A live field of dots in gold and magenta that leans away from your pointer and ripples where you click"></canvas>
-    <figcaption>Try it: move across the dots, then click or tap.</figcaption>
-  </figure>
+<section class="band ink" aria-labelledby="listen-title">
   <div class="split">
-    <h2 id="alive">Every dot is<br>paying attention.</h2>
-    <p class="lede">Mesh draws a field of dots on your desktop, behind your windows. It leans away from your pointer, ripples where you click, moves to your music and takes on the weather and the time of day.</p>
+    <h2 id="listen-title">Hears the room.<br>Hears your Mac.</h2>
+    <p class="lede">Up top, your microphone. Below, whatever your Mac is playing. Mesh lights each as its own spectrum and sends a ring across the dots on every kick.</p>
   </div>
+  <figure class="listen">
+    <div class="stage">
+      <canvas id="listen" role="img" aria-label="Two spectrums of dots: the microphone hangs from the top, and a dance track playing on mute rises from the bottom, with a ring on every kick"></canvas>
+      <span class="tag top" id="listen-mic-tag">Microphone · off</span>
+      <span class="tag bottom" id="listen-mac-tag">Your Mac · playing, muted</span>
+    </div>
+    <div class="controls">
+      <button type="button" id="listen-mic" aria-pressed="false">Try my microphone</button>
+      <button type="button" id="listen-sound" aria-pressed="false">Sound on</button>
+    </div>
+    <p class="hint" id="listen-status" role="status">Your browser asks before the microphone turns on. It's heard only on this page, as levels; nothing is recorded or sent.</p>
+    <figcaption>Music: <a href="https://opengameart.org/content/electronic">“Techno 4” by Pro Sensory</a>, CC0.</figcaption>
+  </figure>
 </section>
 
 <section class="band" aria-labelledby="does">
@@ -133,24 +142,15 @@
   </ul>
 </section>
 
-<section class="band ink" aria-labelledby="listen-title">
-  <div class="split">
-    <h2 id="listen-title">Hears the room.<br>Hears your Mac.</h2>
-    <p class="lede">Up top, your microphone. Below, whatever your Mac is playing. Mesh lights each as its own spectrum and sends a ring across the dots on every kick.</p>
-  </div>
-  <figure class="listen">
-    <div class="stage">
-      <canvas id="listen" role="img" aria-label="Two spectrums of dots: the microphone hangs from the top, and a dance track playing on mute rises from the bottom, with a ring on every kick"></canvas>
-      <span class="tag top" id="listen-mic-tag">Microphone · off</span>
-      <span class="tag bottom" id="listen-mac-tag">Your Mac · playing, muted</span>
-    </div>
-    <div class="controls">
-      <button type="button" id="listen-mic" aria-pressed="false">Try my microphone</button>
-      <button type="button" id="listen-sound" aria-pressed="false">Sound on</button>
-    </div>
-    <p class="hint" id="listen-status" role="status">Your browser asks before the microphone turns on. It's heard only on this page, as levels; nothing is recorded or sent.</p>
-    <figcaption>Music: <a href="https://opengameart.org/content/electronic">“Techno 4” by Pro Sensory</a>, CC0.</figcaption>
+<section class="band ink" aria-labelledby="alive">
+  <figure class="demo">
+    <canvas id="mesh-demo" role="img" aria-label="A live field of dots in gold and magenta that leans away from your pointer and ripples where you click"></canvas>
+    <figcaption>Try it: move across the dots, then click or tap.</figcaption>
   </figure>
+  <div class="split">
+    <h2 id="alive">Every dot is<br>paying attention.</h2>
+    <p class="lede">Mesh draws a field of dots on your desktop, behind your windows. It leans away from your pointer, ripples where you click, moves to your music and takes on the weather and the time of day.</p>
+  </div>
 </section>
 
 <section class="band" id="buy" aria-labelledby="get">
