@@ -14,7 +14,7 @@
   const canvas = document.getElementById("listen");
   if (!canvas || !canvas.getContext) return;
   const ctx = canvas.getContext("2d");
-  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const still = window.pageStill || matchMedia("(prefers-reduced-motion: reduce)");
   const micButton = document.getElementById("listen-mic");
   const soundButton = document.getElementById("listen-sound");
   const status = document.getElementById("listen-status");
@@ -72,8 +72,9 @@
       say("This browser can't share a microphone with this page."); return;
     }
     micButton.disabled = true; micButton.textContent = "Asking…";
+    let stream = null;
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+      stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
       const ac = new (window.AudioContext || window.webkitAudioContext)();
       if (ac.state !== "running") await ac.resume();
       const an = ac.createAnalyser();
@@ -86,6 +87,7 @@
       binsFor = edges.slice(0, BANDS).map((e, b) => [Math.max(1, Math.floor(e / hz)), Math.max(1, Math.ceil(edges[b + 1] / hz))]);
       say("Listening. Your microphone is heard only on this page, as levels; nothing is recorded or sent.");
     } catch (e) {
+      if (stream) stream.getTracks().forEach((t) => t.stop());   // allowed, but unusable: let go of it
       say(e && e.name === "NotAllowedError"
         ? "Your browser said no. To try it, allow the microphone for this site in the browser's settings."
         : "No microphone was found to listen to.");
@@ -259,7 +261,7 @@
   if (soundButton) soundButton.addEventListener("click", () => (track.audio && !track.audio.paused ? soundOff() : soundOn()));
   // One sound at a time: the beat in "What it does" stops this, and this stops it.
   document.addEventListener("mesh-sound", (e) => { if (e.detail !== "listen") soundOff(); });
-  document.addEventListener("visibilitychange", () => { if (document.hidden) soundOff(); });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) { soundOff(); if (mic.on) stopMic(); } });
 
   const toLocal = (e) => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
   canvas.addEventListener("pointermove", (e) => { Object.assign(pointer, toLocal(e), { on: true }); dirty = true; wake(); });

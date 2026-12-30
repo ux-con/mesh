@@ -5,7 +5,7 @@
   const canvas = document.getElementById("mesh-demo");
   if (!canvas || !canvas.getContext) return;
   const ctx = canvas.getContext("2d");
-  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const still = window.pageStill || matchMedia("(prefers-reduced-motion: reduce)");
   let w = 0, h = 0, dpr = 1, dots = [], gap = 22;
   let pointer = { x: -1e4, y: -1e4, on: false };
   const ripples = [];

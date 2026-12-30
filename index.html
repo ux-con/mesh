@@ -60,7 +60,7 @@
       <button type="button" data-value="surge" aria-pressed="false">Surge</button>
     </div>
     <p class="hint" id="listen-status" role="status">Your browser asks before the microphone turns on. It's heard only on this page, as levels; nothing is recorded or sent.</p>
-    <figcaption>Music: <a href="https://opengameart.org/content/electronic">“Techno 4” by Pro Sensory</a>, CC0.</figcaption>
+    <figcaption>Music: <a href="https://opengameart.org/content/electronic">“Techno 4” by Pro Sensory</a>, CC0. <button type="button" class="hold" data-hold hidden>Pause</button></figcaption>
   </figure>
 </section>
 
@@ -75,6 +75,7 @@
 <section class="band" aria-labelledby="does">
   <h2 class="section-title" id="does">What it does</h2>
   <p class="note">Each square is a small, live Mesh. Go ahead and play with them.</p>
+  <p><button type="button" class="hold" data-hold hidden>Pause</button></p>
   <ul class="features">
     <li>
       <h3>Your pointer</h3>
@@ -164,7 +165,7 @@
 <section class="band ink" aria-labelledby="alive">
   <figure class="demo">
     <canvas id="mesh-demo" role="img" aria-label="A live field of dots in gold and magenta that leans away from your pointer and ripples where you click"></canvas>
-    <figcaption>Try it: move across the dots, then click or tap.</figcaption>
+    <figcaption>Try it: move across the dots, then click or tap. <button type="button" class="hold" data-hold hidden>Pause</button></figcaption>
   </figure>
   <div class="split">
     <h2 id="alive">Every dot is<br>paying attention.</h2>
@@ -206,6 +207,7 @@
   <p>Weather data from <a href="https://api.met.no">MET Norway</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Mac, macOS and the Mac App Store are trademarks of Apple Inc.</p>
   <p class="links"><a href="https://meaningless.software/support/mesh/">Support</a> <a href="https://meaningless.software/privacy/mesh/">Privacy</a> <a href="https://meaningless.software/terms/mesh/">Terms</a> <a href="https://meaningless.software/">Meaningless Software</a> <a href="#top">Back to top</a></p>
 </footer>
+<script src="hold.js" defer></script>
 <script src="demo.js" defer></script>
 <script src="ideas.js" defer></script>
 <script src="nobody.js" defer></script>
